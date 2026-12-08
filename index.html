@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iris Jobs｜Iris - 資深獵頭顧問 · 跨國科技與營運人才招募</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   1. 編輯雜誌與暖陽書房調色盤 (Editorial Paper & Sunlit Lounge Tokens)
+   ========================================================================== */
+:root {
+  --ff-serif: "Fraunces", "Noto Serif TC", Georgia, serif;
+  --ff-sans: "Plus Jakarta Sans", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+
+  /* 預設：暖陽米紙與沙岩色調 */
+  --bg: #FAF6F0;
+  --surface: #F2EBE0;
+  --card: #FFFDF9;
+  --ink: #1E1A17;
+  --muted: #6B5E53;
+  --rule: rgba(30, 26, 23, 0.13);
+  --rule-strong: rgba(30, 26, 23, 0.24);
+  --accent: #D95D39;
+  --accent-deep: #B84726;
+  --accent-soft: rgba(217, 93, 57, 0.11);
+  --sage: #2A7B76;
+  --sage-soft: rgba(42, 123, 118, 0.11);
+  --on-accent: #FFFDF9;
+  --header-bg: rgba(250, 246, 240, 0.9);
+  --shadow-soft: 0 12px 32px -18px rgba(30, 26, 23, 0.16);
+  --shadow-card: 0 4px 20px -8px rgba(30, 26, 23, 0.08);
+  color-scheme: light;
+}
+
+/* 進階暖沙岩書房模式（仍維持明亮溫潤紙感，不走暗黑霓虹） */
+:root[data-paper="sandstone"] {
+  --bg: #EFE5D5;
+  --surface: #E4D7C3;
+  --card: #FAF4EB;
+  --ink: #231D18;
+  --muted: #67584A;
+  --rule: rgba(35, 29, 24, 0.15);
+  --rule-strong: rgba(35, 29, 24, 0.28);
+  --accent: #C94E2B;
+  --accent-deep: #A43B1D;
+  --accent-soft: rgba(201, 78, 43, 0.13);
+  --sage: #246D68;
+  --sage-soft: rgba(36, 109, 104, 0.13);
+  --on-accent: #FAF4EB;
+  --header-bg: rgba(239, 229, 213, 0.92);
+  --shadow-soft: 0 14px 34px -18px rgba(35, 29, 24, 0.22);
+  --shadow-card: 0 6px 22px -10px rgba(35, 29, 24, 0.12);
+}
+
+/* ==========================================================================
+   2. 基礎排版與雜誌版心設定
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(84px + env(safe-area-inset-top, 0px));
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 85% 8%, rgba(217, 93, 57, 0.06), transparent 36%),
+                    radial-gradient(circle at 12% 78%, rgba(42, 123, 118, 0.06), transparent 40%);
+  color: var(--ink);
+  font: 400 16px/1.8 var(--ff-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+h1, h2, h3, h4, .editorial-serif {
+  font-family: var(--ff-serif);
+  margin: 0;
+  line-height: 1.24;
+  font-weight: 600;
+}
+
+a { color: inherit; }
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   3. 雜誌刊頭與導覽列 (Sticky Editorial Header)
+   ========================================================================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--ff-serif);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.brand-name span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.brand-tag {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  border-left: 1px solid var(--rule-strong);
+  padding-left: 10px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+nav a {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+nav a[aria-current="page"] {
+  color: var(--on-accent);
+  background: var(--ink);
+  font-weight: 600;
+}
+
+.paper-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: 500 12.5px var(--ff-sans);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.paper-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+/* ==========================================================================
+   4. 視圖區塊與按鈕元件
+   ========================================================================== */
+main { flex: 1; }
+
+.view {
+  padding: 0 0 88px;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+.view.enter {
+  animation: pageFade 0.35s ease;
+}
+
+@keyframes pageFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-head {
+  padding: 52px 0 28px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 32px;
+}
+
+.issue-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 10px;
+}
+
+.page-head h1, .page-head h2 {
+  font-size: clamp(30px, 4.2vw, 44px);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.page-lead {
+  margin-top: 12px;
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.sec-block {
+  margin-top: 52px;
+}
+
+.sec-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 24px;
+}
+
+.sec-title-row h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.02em;
+}
+
+.sec-sub {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+  font: 600 14.5px var(--ff-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.btn.secondary {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.btn.secondary:hover {
+  border-color: var(--sage);
+  color: var(--sage);
+  background: var(--sage-soft);
+}
+
+.btn.sage-btn {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #FFFDF9;
+}
+
+.btn.sage-btn:hover {
+  filter: brightness(0.93);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   5. 首頁非對稱雜誌頭版與暖陽會客室卡片 (#home)
+   ========================================================================== */
+.hero-editorial {
+  padding: 56px 0 40px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 36px;
+  align-items: stretch;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-copy h1 {
+  font-size: clamp(36px, 5.2vw, 56px);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.hero-copy h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hero-copy p {
+  margin: 20px 0 28px;
+  font-size: 16.5px;
+  color: var(--muted);
+  max-width: 48ch;
+}
+
+/* 暖陽會客室建築氛圍卡片（取代暗黑科技背景） */
+.lounge-card {
+  background: linear-gradient(160deg, #F5ECE0 0%, #E7D8C4 58%, #DFCBB2 100%);
+  border: 1px solid var(--rule-strong);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.lounge-sun-orb {
+  position: absolute;
+  top: -36px;
+  right: -36px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 93, 57, 0.24) 0%, rgba(217, 93, 57, 0) 70%);
+  pointer-events: none;
+}
+
+.lounge-top-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sage);
+  background: rgba(255, 253, 249, 0.78);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  width: fit-content;
+}
+
+.lounge-quote {
+  margin: 22px 0 18px;
+  font-family: var(--ff-serif);
+  font-size: 21px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.lounge-arch-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.arch-cell {
+  background: rgba(255, 253, 249, 0.72);
+  border: 1px solid var(--rule);
+  border-radius: 999px 999px 14px 14px;
+  padding: 14px 10px 12px;
+  text-align: center;
+}
+
+.arch-cell strong {
+  display: block;
+  font-family: var(--ff-serif);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.arch-cell span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* 關鍵數據列 */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 44px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.stat-item {
+  padding: 22px 26px;
+  border-right: 1px solid var(--rule);
+}
+
+.stat-item:last-child {
+  border-right: none;
+}
+
+.stat-item strong {
+  display: block;
+  font-family: var(--ff-serif);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.stat-item span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* 雙專欄顧問專注領域 */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.editorial-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.editorial-card:hover {
+  border-color: var(--rule-strong);
+  transform: translateY(-2px);
+}
+
+.card-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.card-kicker.sage {
+  color: var(--sage);
+}
+
+.editorial-card h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.editorial-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.text-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.text-links a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-deep);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.text-links a:hover {
+  border-bottom-color: var(--accent-deep);
+}
+
+/* 職能分類膠囊與卡片 (#home) */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.role-card-btn {
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: 20px 22px;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: var(--ff-sans);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+}
+
+.role-card-btn:hover {
+  border-color: var(--accent);
+  background: #FFFBF4;
+  transform: translateY(-2px);
+}
+
+.role-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.role-pill-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.role-card-btn:nth-child(even) .role-pill-tag {
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.role-card-btn h3 {
+  font-size: 18px;
+}
+
+.role-card-btn p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.role-card-foot {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+}
+
+/* ==========================================================================
+   6. 職缺總覽、篩選晶片與完整 JD 面板 (#jobs)
+   ========================================================================== */
+.search-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.search-wrap input {
+  width: 100%;
+  padding: 13px 16px 13px 42px;
+  border-radius: 14px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: 400 15px var(--ff-sans);
+}
+
+.search-wrap svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.chips-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chips-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: 500 13px var(--ff-sans);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+details.co-acc {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  margin-bottom: 14px;
+  padding: 0 22px;
+  box-shadow: var(--shadow-card);
+}
+
+details.co-acc[open] {
+  border-color: var(--rule-strong);
+}
+
+details.co-acc > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+details.co-acc > summary::-webkit-details-marker { display: none; }
+
+details.co-acc > summary::after {
+  content: "展開";
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+details.co-acc[open] > summary::after {
+  content: "收合";
+  color: var(--sage);
+  background: var(--sage-soft);
+}
+
+.co-summary-info h3 {
+  font-size: 18.5px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.co-badge {
+  font-family: var(--ff-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.co-summary-meta {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.job-row {
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.job-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.job-main {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.job-title-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font: 600 16px/1.45 var(--ff-sans);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.job-title-btn:hover {
+  color: var(--accent-deep);
+}
+
+.salary-pill {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.job-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tag-chip {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.job-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.action-mini {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: 600 12.5px var(--ff-sans);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.action-mini:hover {
+  border-color: var(--sage);
+  color: var(--sage);
+}
+
+.action-mini.apply {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.action-mini.apply:hover {
+  background: var(--accent-deep);
+}
+
+.jd-drawer {
+  display: none;
+  margin-top: 12px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.jd-body {
+  white-space: pre-line;
+}
+
+.jd-source-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.jd-source-link {
+  color: var(--accent-deep);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.jd-source-link:hover {
+  text-decoration: underline;
+}
+
+.job-row.open .jd-drawer {
+  display: block;
+  animation: pageFade 0.22s ease;
+}
+
+/* ==========================================================================
+   7. 履歷配對與履歷健檢 (#match, #check)
+   ========================================================================== */
+.editor-box {
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 12px;
+}
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+input[type="file"] {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 12.5px var(--ff-sans);
+  cursor: pointer;
+}
+
+textarea, input[type="text"], input[type="email"], select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  color: var(--ink);
+  font: 400 15px var(--ff-sans);
+}
+
+label.field-label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.helper-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.match-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.match-score-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.meter-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  margin: 12px 0;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sage), var(--accent));
+}
+
+.checklist-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.check-item {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: start;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.check-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.check-icon.pass {
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.check-icon.warn {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.advice-callout {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--sage);
+  border-radius: 14px;
+  padding: 18px 20px;
+  white-space: pre-line;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   8. 企業合作四步流程與聯絡表單 (#employers, #about)
+   ========================================================================== */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+
+.process-steps li {
+  counter-increment: step;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.process-steps li::before {
+  content: "STEP 0" counter(step);
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.process-steps li b {
+  display: block;
+  font-family: var(--ff-serif);
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.process-steps li span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--card);
+  text-decoration: none;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: all 0.18s ease;
+}
+
+.social-link svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.social-link:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+}
+
+.confirm-banner {
+  display: none;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--sage-soft);
+  border: 1px solid rgba(42, 123, 118, 0.35);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   9. 頁尾與響應式適配
+   ========================================================================== */
+footer {
+  border-top: 1px solid var(--rule);
+  background: var(--surface);
+  padding: 26px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .hero-grid, .about-layout, .pillars-grid { grid-template-columns: 1fr; }
+  .role-grid, .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .brand-tag { display: none; }
+}
+
+@media (max-width: 640px) {
+  .header-inner { flex-wrap: wrap; padding: 10px 0; }
+  .header-right { width: 100%; justify-content: space-between; }
+  nav { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; }
+  nav a { flex: none; padding: 6px 11px; font-size: 13px; }
+  .stats-strip, .role-grid, .process-steps { grid-template-columns: 1fr; }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--rule); }
+  .stat-item:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- 雜誌刊頭導覽列 -->
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="#home">
+      <span class="brand-name">Iris <span>Jobs</span></span>
+      <span class="brand-tag">Iris · 資深獵頭顧問</span>
+    </a>
+    <div class="header-right">
+      <nav id="nav" aria-label="主導覽">
+        <a href="#home">首頁</a>
+        <a href="#jobs">精選職缺</a>
+        <a href="#match">履歷配對</a>
+        <a href="#check">履歷健檢</a>
+        <a href="#employers">企業合作</a>
+        <a href="#about">關於與聯絡</a>
+      </nav>
+      <button type="button" class="paper-toggle" id="paper-toggle" aria-label="切換暖陽米紙與沙岩書房色調">
+        <span id="paper-label">紙感：暖陽米紙</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ======================================================================
+       1. 首頁 (#home) - 非對稱雜誌頭版、暖陽會客室卡片、數據、雙專欄與職能分類
+       ====================================================================== -->
+  <section class="view" id="v-home">
+    <div class="hero-editorial">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="issue-kicker">IRIS · SENIOR HEADHUNTER · TAIWAN &amp; GLOBAL</div>
+            <h1>在從容對話之間，<br>遇見對的<em>職涯與團隊</em></h1>
+            <p>我是 <strong>Iris · 資深獵頭顧問</strong>，專注陪伴科技研發、數位娛樂平台、金流風控與跨國營運領域的人才與團隊相遇。我不以生硬的關鍵字篩選人生，而是用獵頭顧問視角替彼此搭起長久信任的橋樑。</p>
+            <div class="btn-row">
+              <a class="btn" href="#jobs">探索精選職缺</a>
+              <a class="btn secondary" href="#employers">企業招募合作</a>
+            </div>
+          </div>
+
+          <!-- 暖陽會客室建築氛圍卡片 -->
+          <aside class="lounge-card" aria-label="顧問會客室理念">
+            <div class="lounge-sun-orb" aria-hidden="true"></div>
+            <div class="lounge-top-tag">✦ Iris 暖陽會客室 · 深度獵頭對談</div>
+            <div class="lounge-quote">「好的獵頭顧問像午後書房的一杯熱茶，先聽懂你想去哪裡，再陪你走向真正合適的舞台。」</div>
+            <div class="lounge-arch-bars">
+              <div class="arch-cell">
+                <strong>透明薪資</strong>
+                <span>事前對齊區間</span>
+              </div>
+              <div class="arch-cell">
+                <strong>跨區佈局</strong>
+                <span>台灣·遠端·海外</span>
+              </div>
+              <div class="arch-cell">
+                <strong>全程陪伴</strong>
+                <span>面試至談薪協助</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 關鍵數據 -->
+        <div class="stats-strip">
+          <div class="stat-item">
+            <strong id="st-co">0</strong>
+            <span>精選合作團隊與招募專區</span>
+          </div>
+          <div class="stat-item">
+            <strong id="st-jobs">0</strong>
+            <span>現正開放獵頭職缺</span>
+          </div>
+          <div class="stat-item">
+            <strong id="st-jd">0</strong>
+            <span>完整 JD 線上即時查閱</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 雙專欄顧問專注領域 -->
+    <div class="container sec-block">
+      <div class="pillars-grid">
+        <article class="editorial-card">
+          <div class="card-kicker">FOR TALENT · 給求職人才</div>
+          <h3>尊重你的節奏與長遠路線</h3>
+          <p>先了解你的技術偏好、語言能力、遠端期望與職涯下一站，再推薦契合的職缺。團隊文化、薪資結構與工作模式事先講清楚，陪你走完面試與 Offer 協商。</p>
+          <div class="text-links">
+            <a href="#jobs">瀏覽全部職缺 →</a>
+            <a href="#match">測試履歷配對 →</a>
+            <a href="#check">進行履歷健檢 →</a>
+          </div>
+        </article>
+
+        <article class="editorial-card">
+          <div class="card-kicker sage">FOR EMPLOYERS · 給企業夥伴</div>
+          <h3>校準真實需求，加速關鍵補位</h3>
+          <p>協助用人主管拆解職缺條件與核心痛點，提供台灣、東南亞與遠端市場的人才供需、薪資基準與競品招募觀察，讓每一次面試都更有價值。</p>
+          <div class="text-links">
+            <a href="#employers">了解顧問合作方案 →</a>
+            <a href="#about">直接聯繫顧問團隊 →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 互動式職能分類膠囊與卡片 -->
+    <div class="container sec-block">
+      <div class="sec-title-row">
+        <h2>依職能專欄快速瀏覽</h2>
+        <span class="sec-sub">點選任一職能卡片，立即前往職缺總覽並套用篩選</span>
+      </div>
+      <div class="role-grid" id="home-roles"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       2. 精選職缺 (#jobs) - 搜尋、地區/職能篩選、手風琴與完整 JD 面板、一鍵應徵
+       ====================================================================== -->
+  <section class="view" id="v-jobs" hidden>
+    <div class="container">
+      <div class="page-head">
+        <div class="issue-kicker">OPEN POSITIONS · 職缺總覽</div>
+        <h1>合作團隊與精選職缺</h1>
+        <p class="page-lead">共收錄 <strong id="jobs-co-count">0</strong> 個合作團隊、<strong id="jobs-role-count">0</strong> 個職缺。展開企業卡片即可查看職位，點擊「完整 JD」閱讀詳細職責與待遇。</p>
+      </div>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="job-search" type="search" placeholder="搜尋職稱、技術關鍵字、地區或團隊（例如：Go、風控、遠端、日文、支付）" aria-label="搜尋職缺">
+      </div>
+
+      <div class="chips-bar" id="region-chips" role="group" aria-label="地區篩選"></div>
+      <div class="chips-bar" id="func-chips" role="group" aria-label="職能篩選"></div>
+
+      <div id="jobs-list" style="margin-top: 22px;"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. 履歷配對 (#match) - 瀏覽器端文字/檔案比對、匹配度進度條與命中關鍵字
+       ====================================================================== -->
+  <section class="view" id="v-match" hidden>
+    <div class="container">
+      <div class="page-head">
+        <div class="issue-kicker">RESUME MATCHING · 履歷配對</div>
+        <h1>履歷與職缺契合度掃描</h1>
+        <p class="page-lead">貼上或上傳純文字履歷，系統會在您的瀏覽器本地端比對所有職缺技能與職能關鍵字，列出前 10 個契合機會。<strong>履歷資料不會上傳至任何外部伺服器。</strong></p>
+      </div>
+
+      <div class="editor-box">
+        <div class="editor-toolbar">
+          <input type="file" id="match-file" accept=".txt,.md,.csv,.log" aria-label="上傳履歷檔案">
+          <button type="button" class="action-mini" id="match-sample">帶入範例履歷</button>
+        </div>
+        <textarea id="match-input" rows="7" placeholder="在此貼上您的履歷內容（經歷、技術棧、語言能力、專案成果等）..."></textarea>
+        <div class="helper-note" id="match-status">支援直接貼上文字或選取 .txt / .md 檔案</div>
+      </div>
+
+      <div class="btn-row" style="margin-top: 16px;">
+        <button type="button" class="btn" id="match-run">開始配對分析</button>
+        <button type="button" class="btn secondary" id="match-clear">清除內容</button>
+      </div>
+
+      <div id="match-results" style="margin-top: 28px;"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. 履歷健檢 (#check) - 結構與關鍵字落差檢核清單
+       ====================================================================== -->
+  <section class="view" id="v-check" hidden>
+    <div class="container">
+      <div class="page-head">
+        <div class="issue-kicker">RESUME AUDIT · 履歷健檢</div>
+        <h1>履歷結構與關鍵字落差檢核</h1>
+        <p class="page-lead">從獵頭顧問與招募篩選角度，檢視您的履歷篇幅、量化成果指標、專業關鍵字密度與聯絡資訊完整性，並針對目標職位提供落差提醒。</p>
+      </div>
+
+      <div class="editor-box">
+        <div class="editor-toolbar">
+          <input type="file" id="check-file" accept=".txt,.md,.csv,.log" aria-label="上傳履歷檔案進行健檢">
+          <button type="button" class="action-mini" id="check-sample">帶入範例履歷</button>
+        </div>
+        <textarea id="check-input" rows="7" placeholder="請貼上您的履歷文字..."></textarea>
+      </div>
+
+      <label class="field-label" style="margin: 16px 0;">
+        目標應徵職位（選填，系統將針對該職位提示關鍵字落差）
+        <input type="text" id="check-role" placeholder="例如：資深 Go 後端工程師、風控主管、日文 VIP 客服、海外 BD">
+      </label>
+
+      <div class="btn-row">
+        <button type="button" class="btn sage-btn" id="check-run">執行履歷健檢</button>
+        <button type="button" class="btn secondary" id="check-clear">清除內容</button>
+      </div>
+
+      <div id="check-results" style="margin-top: 28px;"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. 企業合作 (#employers) - 4 卡顧問服務格線與 4 步合作流程
+       ====================================================================== -->
+  <section class="view" id="v-employers" hidden>
+    <div class="container">
+      <div class="page-head">
+        <div class="issue-kicker">PARTNERSHIP · 企業招募顧問</div>
+        <h1>與 Iris · 資深獵頭顧問 攜手招募</h1>
+        <p class="page-lead">招募核心技術、風控支付與跨國營運人才時，精準的需求校準與市場洞察往往決定成敗。我們從釐清真實用人輪廓開始，陪您高效補齊關鍵戰力。</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="editorial-card">
+          <div class="card-kicker">01 · ALIGNMENT</div>
+          <h3>JD 拆解與需求校準</h3>
+          <p>與用人主管深度對談，區分「必備條件」與「加分條件」，避免職缺門檻過高或模糊而錯失合適人選。</p>
+        </article>
+
+        <article class="editorial-card">
+          <div class="card-kicker sage">02 · EVALUATION</div>
+          <h3>產業實戰與背景評估</h3>
+          <p>熟悉科技開發、風控金流與跨國營運場景，評估候選人的真實專案貢獻、抗壓特質與團隊適配度。</p>
+        </article>
+
+        <article class="editorial-card">
+          <div class="card-kicker sage">03 · MARKET INSIGHT</div>
+          <h3>人才分布與薪資基準</h3>
+          <p>提供台灣、東南亞與遠端人才市場的薪資結構、福利習慣與供給狀況，協助企業制定具競爭力的 Offer。</p>
+        </article>
+
+        <article class="editorial-card">
+          <div class="card-kicker">04 · COMPETITIVE EDGE</div>
+          <h3>競品招募動態觀察</h3>
+          <p>追蹤同業組織擴編、遠端彈性制度與招募亮點，協助企業強化雇主品牌吸引力，縮短招募週期。</p>
+        </article>
+      </div>
+
+      <div class="sec-block">
+        <div class="sec-title-row">
+          <h2>四階段獵頭合作流程</h2>
+          <span class="sec-sub">合作模式與服務費率歡迎直接洽談</span>
+        </div>
+        <ol class="process-steps">
+          <li><b>需求對焦</b><span>確認職缺目標、技術或營運門檻、薪資預算與團隊情境。</span></li>
+          <li><b>精準獵尋</b><span>運用人脈網絡主動尋訪合適人選，完成初步訪談與評估。</span></li>
+          <li><b>推薦與面試</b><span>提供結構化人選簡報，協助安排面試時程與雙向回饋。</span></li>
+          <li><b>談薪與入職追蹤</b><span>協助 Offer 薪資協商與報到安排，持續追蹤入職適應。</span></li>
+        </ol>
+      </div>
+
+      <div class="sec-block">
+        <a class="btn" href="#about">洽談企業招募合作</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. 關於與聯絡 (#about) - 顧問簡介、社群連結與 mailto 聯絡表單
+       ====================================================================== -->
+  <section class="view" id="v-about" hidden>
+    <div class="container">
+      <div class="page-head">
+        <div class="issue-kicker">ABOUT &amp; CONTACT · 顧問團隊與聯絡</div>
+        <h1>關於 Iris · 資深獵頭顧問</h1>
+        <p class="page-lead">陪伴科技研發、數位娛樂平台、金流風控、多語系客服與跨國營運領域尋找合適夥伴，服務範圍涵蓋台灣、遠端與海外市場。</p>
+      </div>
+
+      <div class="about-layout">
+        <article class="editorial-card">
+          <div class="card-kicker">IRIS · SENIOR HEADHUNTER</div>
+          <h3>Iris · 資深獵頭顧問</h3>
+          <p>你好，我是 <strong>Iris · 資深獵頭顧問</strong>，長期深耕科技開發、風控金流、產品營運、多語系客服與跨國招募領域，服務範圍涵蓋台灣在地、遠端協作與海外市場。</p>
+          <p><strong>對求職者：</strong>我重視你的職涯方向與生活節奏，推薦前會完整說明職缺背景、團隊氛圍與薪資架構，陪你走完面試與談薪每一步。</p>
+          <p><strong>對企業夥伴：</strong>我以高效率獵尋與精準需求校準協助招募，從拆解 JD、人選評估到 Offer 協商，提供務實可靠的獵頭顧問服務。</p>
+
+          <div class="social-list" aria-label="Iris 社群與即時聯絡帳號">
+            <a class="social-link" href="https://www.linkedin.com/in/iris-chang-b11684364" target="_blank" rel="noopener" aria-label="Iris LinkedIn" title="Iris LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-3a2 2 0 0 1 4 0v3M12 11v5"/></svg><span>Iris LinkedIn</span></a>
+            <a class="social-link" href="https://t.me/Tesshrtw" target="_blank" rel="noopener" aria-label="Iris Telegram" title="Iris Telegram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.5 11l6.2 2.2 2.3 6.3 3.2-3.7 4.9 3.2z"/><path d="M8.7 13.2 21.5 3.5"/></svg><span>Iris TG</span></a>
+            <a class="social-link" href="https://t.me/Irishrtw" target="_blank" rel="noopener" aria-label="職缺頻道 Telegram" title="職缺頻道 Telegram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5 2.5 11l6.2 2.2 2.3 6.3 3.2-3.7 4.9 3.2z"/><path d="M8.7 13.2 21.5 3.5"/></svg><span>職缺頻道 TG</span></a>
+            <a class="social-link" href="https://line.me/ti/p/~@vwl0525s" target="_blank" rel="noopener" aria-label="LINE 官方帳號" title="LINE 官方帳號"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 7.08 2.5 11.5c0 2.48 1.35 4.7 3.48 6.18l-.78 3.32 3.55-1.78c1.03.28 2.12.43 3.25.43 5.25 0 9.5-3.58 9.5-8.15S17.25 3.5 12 3.5z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg><span>LINE 官方</span></a>
+            <a class="social-link" href="https://line.me/ti/p/~doris7776" target="_blank" rel="noopener" aria-label="Iris LINE" title="Iris LINE"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C6.75 3.5 2.5 7.08 2.5 11.5c0 2.48 1.35 4.7 3.48 6.18l-.78 3.32 3.55-1.78c1.03.28 2.12.43 3.25.43 5.25 0 9.5-3.58 9.5-8.15S17.25 3.5 12 3.5z"/><circle cx="8.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg><span>Iris LINE</span></a>
+          </div>
+        </article>
+
+        <article class="editorial-card">
+          <div class="card-kicker sage">SEND A NOTE · 線上應徵與獵頭諮詢</div>
+          <h3>直接聯繫 Iris</h3>
+          <p>填寫下方表單後，系統將自動組裝郵件內容並開啟您的預設郵件程式寄送至 <a href="mailto:longyu.iris.chang@gmail.com">longyu.iris.chang@gmail.com</a>。</p>
+
+          <form id="contact-form" style="display:grid;gap:14px;">
+            <label class="field-label">您的身份
+              <select id="cf-role">
+                <option value="求職者應徵">求職者（應徵職缺 / 職涯諮詢）</option>
+                <option value="企業招募需求">企業 HR / 用人主管（人才招募合作）</option>
+              </select>
+            </label>
+
+            <label class="field-label">您的姓名或稱呼
+              <input type="text" id="cf-name" required placeholder="例如：陳怡君 / Daniel Lin" autocomplete="name">
+            </label>
+
+            <label class="field-label">聯絡信箱或即時通訊帳號
+              <input type="text" id="cf-contact" required placeholder="例如：daniel@example.com 或通訊軟體聯絡方式" autocomplete="email">
+            </label>
+
+            <label class="field-label">應徵職缺或合作說明
+              <textarea id="cf-msg" rows="4" required placeholder="請告訴我們您想應徵的職缺名稱、簡歷重點，或企業的招募需求..."></textarea>
+            </label>
+
+            <button type="submit" class="btn">送出並產生郵件草稿</button>
+          </form>
+
+          <div class="confirm-banner" id="cf-confirm" role="status">
+            <strong>已產生郵件草稿並嘗試開啟您的郵件軟體！</strong><br>
+            若您的裝置未自動開啟郵件程式，您也可以直接寄信至 <a href="mailto:longyu.iris.chang@gmail.com">longyu.iris.chang@gmail.com</a>，或透過 <a href="https://www.linkedin.com/in/iris-chang-b11684364" target="_blank" rel="noopener">LinkedIn（Iris Chang）</a>、<strong>Iris TG</strong>、<strong>職缺頻道 TG</strong>、<strong>LINE 官方</strong> 與 <strong>Iris LINE</strong> 聯繫 Iris。
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>Iris Jobs｜Iris - 資深獵頭顧問 © 2026</span>
+    <span><a href="mailto:longyu.iris.chang@gmail.com">longyu.iris.chang@gmail.com</a> · <a href="https://www.linkedin.com/in/iris-chang-b11684364" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   內嵌職缺資料庫 (DB) - 已依最新清單更新台灣、遠端與海外職缺及詳細 JD
+   ========================================================================== */
+const DB = {
+  co: [
+    {
+      n: "台灣｜台北 Taipei",
+      r: "台灣",
+      d: "2026-12",
+      o: "台北在地團隊招募，涵蓋文字／技術客服、人資行政與風控審核",
+      j: [
+        {
+          id: "IR-785-TPE",
+          title: "文字客服專員（台北）",
+          salary: "40K–60K",
+          cat: "客服/行政",
+          loc: "台灣 · 台北 Taipei",
+          url: "https://t.me/Irishrtw/785",
+          tags: ["台北", "文字客服", "線上溝通", "問題排查"],
+          jd: "【工作內容】\n1. 透過線上即時通訊管道處理玩家／客戶諮詢、帳號操作與一般問題回覆。\n2. 記錄常見問題與異常狀況，必要時轉交相關部門追蹤處理進度。\n3. 維持親切、準確且具耐心的服務品質，提升客戶滿意度。\n\n【任職條件】\n1. 打字速度順暢，中文書寫與線上文字溝通表達清晰。\n2. 具備責任感與抗壓性，能適應輪班或團隊排班制度。\n3. 有線上客服、電商或數位娛樂服務經驗者佳。"
+        },
+        {
+          id: "IR-783-TPE",
+          title: "人資行政專員（台北）",
+          salary: "50K-60K",
+          cat: "客服/行政",
+          loc: "台灣 · 台北 Taipei",
+          url: "https://t.me/Irishrtw/783",
+          tags: ["台北", "人資行政", "招募協調", "文書作業"],
+          jd: "【工作內容】\n1. 協助日常招募面試邀約、候選人聯繫、資料建檔與入離職行政手續。\n2. 整理人事報表、出勤與差假紀錄，支援內部行政流程順暢運作。\n3. 協助籌備團隊活動與日常行政採購、文件管理。\n\n【任職條件】\n1. 具人資或行政相關經驗，熟悉 Office 試算表與文件作業。\n2. 細心謹慎、保密觀念強，具備良好的跨部門溝通協調能力。\n3. 能夠獨立完成交辦事項並掌握時程。"
+        },
+        {
+          id: "IR-696-TPE",
+          title: "技術客服專員（台北）",
+          salary: "40K–70K",
+          cat: "技術開發",
+          loc: "台灣 · 台北 Taipei",
+          url: "https://t.me/Irishrtw/696",
+          tags: ["台北", "技術客服", "故障排查", "系統支援"],
+          jd: "【工作內容】\n1. 協助客戶排查登入、連線、載入緩慢或系統操作等技術性問題。\n2. 重現並記錄異常情境、Log 資訊與裝置環境，提供研發／維運團隊分析。\n3. 維護技術支援常見問答與處理指引，提升首次解決率。\n\n【任職條件】\n1. 具備基礎網路、瀏覽器或系統除錯觀念，邏輯分析能力佳。\n2. 善於引導非技術背景用戶說明問題，溝通表達清楚。\n3. 具技術客服、QA 測試或資訊支援經驗者優先。"
+        },
+        {
+          id: "IR-695-TPE",
+          title: "風控專員（台北）",
+          salary: "40K–70K",
+          cat: "風控/財務",
+          loc: "台灣 · 台北 Taipei",
+          url: "https://t.me/Irishrtw/695",
+          tags: ["台北", "風控審核", "異常偵測", "金流安全"],
+          jd: "【工作內容】\n1. 監控帳號行為、交易與金流紀錄，辨識異常操作、重複帳號或套利風險。\n2. 依風控規範執行審核、限制或覆核流程，降低平台營運風險。\n3. 整理風險案例與數據觀察，協助主管優化日常審核準則。\n\n【任職條件】\n1. 對數字與異常模式敏感，具備良好邏輯判斷與風險意識。\n2. 細心嚴謹、原則性強，能承受即時審核與輪班節奏。\n3. 具風控、帳務審核、金流或數據分析經驗者加分。"
+        }
+      ]
+    },
+    {
+      n: "台灣｜台中 Taichung",
+      r: "台灣",
+      d: "2026-12",
+      o: "台中在地團隊招募，涵蓋人資行政、客服與客服／派彩稽核",
+      j: [
+        {
+          id: "IR-795-TXG",
+          title: "人資行政專員（台中）",
+          salary: "45K-60K",
+          cat: "客服/行政",
+          loc: "台灣 · 台中 Taichung",
+          url: "https://t.me/Irishrtw/795",
+          tags: ["台中", "人資行政", "招募支援", "行政管理"],
+          jd: "【工作內容】\n1. 負責台中據點日常招募協調、面試安排、新人報到與人事資料維護。\n2. 支援出勤統計、行政庶務與跨部門文件流轉，確保作業正確無誤。\n3. 配合主管推動內部制度執行與團隊關懷行政支援。\n\n【任職條件】\n1. 具人資行政或辦公室行政經驗，熟悉日常文書與表格整理。\n2. 處事細膩、具高度保密意識與良好溝通協調能力。\n3. 穩定度高，樂於在團隊中擔任可靠支援角色。"
+        },
+        {
+          id: "IR-791-TXG",
+          title: "客服專員（台中）",
+          salary: "底薪34K-44K(不包含其他津貼獎金)",
+          cat: "客服/行政",
+          loc: "台灣 · 台中 Taichung",
+          url: "https://t.me/Irishrtw/791",
+          tags: ["台中", "客服專員", "津貼獎金", "客戶服務"],
+          jd: "【工作內容】\n1. 即時回覆客戶詢問、協助處理日常帳號與服務相關問題。\n2. 妥善紀錄客戶回饋與處理歷程，確保服務品質一致。\n3. 配合團隊輪班與服務規範，維持良好回應速度與態度。\n\n【任職條件】\n1. 具備良好文字與口語溝通能力，服務熱忱佳。\n2. 能配合輪班制度與團隊規範，抗壓性良好。\n3. 歡迎有客服、門市或服務業經驗者應徵。"
+        },
+        {
+          id: "IR-781-TXG",
+          title: "客服稽核專員（台中）",
+          salary: "40K–55K",
+          cat: "客服/行政",
+          loc: "台灣 · 台中 Taichung",
+          url: "https://t.me/Irishrtw/781",
+          tags: ["台中", "客服稽核", "品質檢核", "話術標準"],
+          jd: "【工作內容】\n1. 定期抽檢客服對話與處理紀錄，檢核回覆正確性、禮貌與流程合規性。\n2. 產出稽核報告與缺失分析，提供具體改善建議與教育回饋。\n3. 協助更新客服標準作業程序（SOP）與檢核指標。\n\n【任職條件】\n1. 具備客服經驗或品質稽核相關背景，觀察力敏銳。\n2. 邏輯清晰、公正客觀，善於以建設性方式溝通回饋。\n3. 熟悉文書報表整理，能獨立完成稽核任務。"
+        },
+        {
+          id: "IR-782-TXG",
+          title: "派彩稽核（台中）",
+          salary: "40K–55K",
+          cat: "風控/財務",
+          loc: "台灣 · 台中 Taichung",
+          url: "https://t.me/Irishrtw/782",
+          tags: ["台中", "派彩稽核", "帳務覆核", "異常核對"],
+          jd: "【工作內容】\n1. 針對結算與派彩紀錄進行覆核與稽核，確認金額、規則與流程精準無誤。\n2. 發現異常派彩或數據落差時，即時通報並協助追溯原因與處理。\n3. 製作日常稽核明細與異常統計報表，配合相關單位對帳。\n\n【任職條件】\n1. 對數字高度敏感、細心嚴謹，具備良好邏輯與查核能力。\n2. 熟悉 Excel 函數與資料比對操作。\n3. 具稽核、帳務、數據核對或相關營運經驗者優先。"
+        }
+      ]
+    },
+    {
+      n: "台灣｜高雄 Kaohsiung",
+      r: "台灣",
+      d: "2026-12",
+      o: "高雄在地團隊招募，包含文字客服與人資行政職缺",
+      j: [
+        {
+          id: "IR-785-KHH",
+          title: "文字客服專員（高雄）",
+          salary: "40K–60K",
+          cat: "客服/行政",
+          loc: "台灣 · 高雄 Kaohsiung",
+          url: "https://t.me/Irishrtw/785",
+          tags: ["高雄", "文字客服", "線上支援", "溝通協調"],
+          jd: "【工作內容】\n1. 透過線上文字管道解答客戶疑問、協助帳號與服務流程操作。\n2. 準確紀錄案件重點並追蹤後續處理狀態，確保客戶獲得妥善協助。\n3. 維持穩定服務品質與專業應對態度。\n\n【任職條件】\n1. 中文打字與文字表達流暢，具備同理心與耐心。\n2. 能配合團隊排班／輪班制度，具備良好時間觀念。\n3. 具線上客服或相關服務經驗者佳。"
+        },
+        {
+          id: "IR-784-KHH",
+          title: "人資行政專員（高雄）",
+          salary: "45K-55K",
+          cat: "客服/行政",
+          loc: "台灣 · 高雄 Kaohsiung",
+          url: "https://t.me/Irishrtw/784",
+          tags: ["高雄", "人資行政", "人事作業", "行政支援"],
+          jd: "【工作內容】\n1. 協助高雄團隊招募面試安排、履歷初步整理與新人報到行政作業。\n2. 處理日常人事行政紀錄、文件歸檔與辦公環境行政支援。\n3. 配合總部或主管需求協助跨區溝通與報表彙整。\n\n【任職條件】\n1. 具人資或行政相關實務經驗，熟悉常用辦公室軟體。\n2. 細心負責、溝通順暢，具備良好的服務與團隊合作精神。\n3. 具備保密意識與獨立作業能力。"
+        }
+      ]
+    },
+    {
+      n: "💡遠程｜遠端協作研發、風控、投放與產品團隊",
+      r: "遠端",
+      d: "2026-12",
+      o: "遠程居家／彈性協作崗位，涵蓋財務管理、風控策略、投放、數值與測試",
+      j: [
+        {
+          id: "IR-803-REM",
+          title: "財務主管【遠程】",
+          salary: "月薪 NT$95,000–170,000",
+          cat: "風控/財務",
+          loc: "遠程工作",
+          url: "https://t.me/Irishrtw/803",
+          tags: ["遠程", "財務主管", "資金管理", "帳務統籌"],
+          jd: "【工作內容】\n1. 統籌日常帳務核對、資金調度、成本控管與財務報表編製。\n2. 建立與優化財務內控與對帳流程，確保帳目精準與資金安全。\n3. 提供管理層財務分析與預算建議，支援跨部門營運決策。\n\n【任職條件】\n1. 具財務管理或會計主管經驗，熟悉帳務、金流與報表邏輯。\n2. 具備高度嚴謹度、風險意識與跨團隊溝通能力。\n3. 適應遠程溝通協作與自律管理。"
+        },
+        {
+          id: "IR-747-REM",
+          title: "中級遊戲產品經理【遠程】",
+          salary: "月薪 USDT 4,000–4,500，轉正後薪資調整 10%–15%",
+          cat: "產品/美術",
+          loc: "遠程工作",
+          url: "https://t.me/Irishrtw/747",
+          tags: ["遠程", "遊戲PM", "USDT", "產品規劃"],
+          jd: "【工作內容】\n1. 負責遊戲產品功能規劃、需求拆解、PRD 撰寫與迭代上線追蹤。\n2. 協調美術、前後端與測試團隊推進開發排程，確保交付品質。\n3. 觀察線上營運數據與玩家反饋，提出功能優化與體驗改進方案。\n\n【任職條件】\n1. 具遊戲或互動產品經理經驗，熟悉產品開發流程與需求管理。\n2. 具備良好邏輯思維、跨部門推動力與數據敏感度。\n3. 適合遠程工作，能清楚以文件與線上會議同步進度。"
+        },
+        {
+          id: "IR-754-REM",
+          title: "風控策略專員【遠程】",
+          salary: "薪資面議",
+          cat: "風控/財務",
+          loc: "遠程工作",
+          url: "https://t.me/Irishrtw/754",
+          tags: ["遠程", "風控策略", "規則引擎", "數據分析"],
+          jd: "【工作內容】\n1. 設計與調整風控策略與規則阈值，平衡風險攔截率與正常用戶體驗。\n2. 分析欺詐、套利、異常行為數據，發掘潛在風險模式並擬定對策。\n3. 追蹤策略上線後成效與誤殺率，持續迭代優化風控模型。\n\n【任職條件】\n1. 具風控策略、反欺詐或數據分析經驗，擅長從數據中找規律。\n2. 熟悉 SQL 或資料分析工具者佳，邏輯嚴謹。\n3. 具備遠程獨立推進與跨單位協作能力。"
+        },
+        {
+          id: "IR-755-REM",
+          title: "風控演算法工程師【遠程】",
+          salary: "薪資面議",
+          cat: "技術開發",
+          loc: "遠程工作",
+          url: "https://t.me/Irishrtw/755",
+          tags: ["遠程", "風控演算法", "機器學習", "反欺詐"],
+          jd: "【工作內容】\n1. 建立與優化風險識別、異常偵測與反套利相關演算法或特徵工程。\n2. 結合業務場景與歷史數據訓練、評估與部署模型，提升偵測精準度。\n3. 與風控策略及工程團隊協作，將模型結果整合至即時風控流程。\n\n【任職條件】\n1. 具機器學習、資料建模或風控／推薦／反欺詐演算法實戰經驗。\n2. 熟悉 Python 與常見資料科學／機器學習工具鏈。\n3. 具備良好的問題拆解能力與遠程協作習慣。"
+        },
+        {
+          id: "IR-758-REM",
+          title: "廣告投放管理長【遠程】",
+          salary: "NT$80,000～150,000 (經驗豐富者，薪資可議)",
+          cat: "營運/商務",
+          loc: "遠程工作",
+          url: "https://t.me/Irishrtw/758",
+          tags: ["遠程", "廣告投放", "ROI/CPA", "流量管理"],
+          jd: "【工作內容】\n1. 統籌整體廣告投放策略、預算分配、渠道佈局與投放團隊管理。\n2. 嚴格追蹤獲客成本、轉化率、留存與投放回報，優化整體增長效益。\n3. 指導素材測試與落地頁轉化優化，建立可複製的投放標準。\n\n【任職條件】\n1. 具豐富數位廣告投放與團隊管理經驗，熟悉效果行銷指標。\n2. 具備高度數據敏感度、預算控管能力與快速迭代思維。\n3. 能勝任遠程管理與跨區域行銷協作。"
+        },
+        {
+          id: "IR-699-REM",
+          title: "初级技術客服【遠程】",
+          salary: "NT$45,000–65,000",
+          cat: "技術開發",
+          loc: "遠程工作",
+          url: "https://t.me/Irishrtw/699",
+          tags: ["遠程", "初级技術客服", "問題排查", "線上支援"],
+          jd: "【工作內容】\n1. 遠程協助用戶處理基礎技術問題、環境設定與常見操作異常。\n2. 依照排查手冊收集必要資訊與截圖／日誌，必要時升級給進階技術人員。\n3. 確實記錄處理過程與用戶回饋，維持穩定服務品質。\n\n【任職條件】\n1. 對資訊科技與網路應用有興趣，具備基礎電腦與網路操作能力。\n2. 學習意願強、溝通耐心，能遵守遠程排班與回報規範。\n3. 具客服或資訊支援經驗者佳，歡迎積極學習者投遞。"
+        },
+        {
+          id: "IR-796-REM",
+          title: "中高級遊戲數值【遠程】",
+          salary: "NT$60,000～160,000／月",
+          cat: "產品/美術",
+          loc: "遠程工作",
+          url: "https://t.me/Irishrtw/796",
+          tags: ["遠程", "遊戲數值", "經濟系統", "數值模型"],
+          jd: "【工作內容】\n1. 負責遊戲核心數值架構、成長曲線、經濟系統與活動獎勵數值設計。\n2. 建立數值模型與模擬試算，驗證玩法平衡、付費深度與長線留存。\n3. 配合企劃與開發團隊調整參數，並依據線上數據持續優化。\n\n【任職條件】\n1. 具中高級遊戲數值策劃經驗，熟悉數值平衡與機率期望計算。\n2. 精通 Excel 建模或資料分析工具，邏輯思維嚴密。\n3. 具備遠程獨立作業與跨部門溝通能力。"
+        },
+        {
+          id: "IR-797-REM",
+          title: "數值助理（全職夜班）【遠程】",
+          salary: "NT$60,000～100,000／月",
+          cat: "產品/美術",
+          loc: "遠程工作 · 全職夜班",
+          url: "https://t.me/Irishrtw/797",
+          tags: ["遠程", "全職夜班", "數值助理", "表格配置"],
+          jd: "【工作內容】\n1. 協助數值企劃進行數值表填寫、參數整理、配置檢查與測試驗證。\n2. 核對活動或版本數值設定，協助降低人為配置錯誤風險。\n3. 整理日常數值測試紀錄與基礎數據報表。\n\n【任職條件】\n1. 細心耐心、對數字與表格處理有興趣，熟悉 Excel 基本操作。\n2. 可配合全職夜班時段與遠程工作模式。\n3. 具遊戲數值助理、QA 測試或資料整理經驗者佳。"
+        },
+        {
+          id: "IR-798-REM",
+          title: "產品助理【遠程】",
+          salary: "NT$60,000～100,000／月",
+          cat: "產品/美術",
+          loc: "遠程工作",
+          url: "https://t.me/Irishrtw/798",
+          tags: ["遠程", "產品助理", "需求追蹤", "文件整理"],
+          jd: "【工作內容】\n1. 協助產品經理整理需求文件、介面原型標註、驗收測試與上線追蹤。\n2. 蒐集競品動態與用戶意見，協助彙整成可討論的優化清單。\n3. 協助跨部門會議紀錄與專案進度同步。\n\n【任職條件】\n1. 具備良好邏輯條理、文字表達能力與責任感。\n2. 熟悉常用協作工具與文件／表格軟體。\n3. 適合遠程工作，樂於學習產品開發與營運邏輯。"
+        },
+        {
+          id: "IR-799-REM",
+          title: "功能測試工程師【遠程】",
+          salary: "NT$80,000～110,000／月",
+          cat: "技術開發",
+          loc: "遠程工作",
+          url: "https://t.me/Irishrtw/799",
+          tags: ["遠程", "功能測試", "QA", "Bug 追蹤"],
+          jd: "【工作內容】\n1. 依據需求規格撰寫測試案例，執行新功能、改版與跨裝置相容性測試。\n2. 清楚回報 Bug 重現步驟、嚴重度與環境資訊，並追蹤修復驗證。\n3. 協助回歸測試，確保版本上線前核心功能穩定。\n\n【任職條件】\n1. 具軟體或遊戲功能測試經驗，觀察敏銳、做事細心。\n2. 熟悉缺陷追蹤工具與測試流程，能與開發及產品順暢溝通。\n3. 具備遠程自我管理與準時回報能力。"
+        },
+        {
+          id: "IR-800-REM",
+          title: "測試工程師【遠程】",
+          salary: "NT$100,000～150,000／月",
+          cat: "技術開發",
+          loc: "遠程工作",
+          url: "https://t.me/Irishrtw/800",
+          tags: ["遠程", "測試工程師", "QA/測試流程", "品質把關"],
+          jd: "【工作內容】\n1. 規劃測試策略與測試計畫，涵蓋功能、邊界條件、異常情境與發版驗收。\n2. 協助建立測試規範與品質檢核標準，提升整體測試覆蓋率與效率。\n3. 與研發團隊緊密協作定位深層問題，把關系統與產品上線品質。\n\n【任職條件】\n1. 具扎實測試工程經驗，熟悉系統測試方法與問題排查流程。\n2. 具備良好的技術理解力、抗壓性與跨團隊溝通能力。\n3. 適合遠程協作，能獨立承擔模組品質把關。"
+        }
+      ]
+    },
+    {
+      n: "🌏海外｜日本 Japan（東京 Tokyo／橫濱 Yokohama／大阪 Osaka）",
+      r: "海外",
+      d: "2026-12",
+      o: "日本區域招募，涵蓋貼身／老闆助理、Rust／Cocos／Golang 工程、PM、數據與客服",
+      j: [
+        {
+          id: "IR-706-TYO",
+          title: "貼身助理（日本 東京 Tokyo）",
+          salary: "2,500-2,800 USDT／月",
+          cat: "客服/行政",
+          loc: "海外 · 日本 東京 Tokyo",
+          url: "https://t.me/Irishrtw/706",
+          tags: ["東京", "貼身助理", "USDT", "行程安排"],
+          jd: "【工作內容】\n1. 協助日常行程安排、差旅接待、生活與商務事務協調。\n2. 即時回應交辦事項，確保資訊傳遞準確並妥善處理突發需求。\n3. 維持高度保密與專業應對，支援高效率日常運作。\n\n【任職條件】\n1. 具備高度保密意識、應變能力與細心負責的工作態度。\n2. 溝通表達流暢，具備日文或英文溝通能力者加分。\n3. 能適應彈性工時與日本當地生活或工作安排。"
+        },
+        {
+          id: "IR-725-YOK",
+          title: "Rust 工程師（日本 橫濱 Yokohama）",
+          salary: "人民幣 30,000～45,000 元／月",
+          cat: "技術開發",
+          loc: "海外 · 日本 橫濱 Yokohama",
+          url: "https://t.me/Irishrtw/725",
+          tags: ["橫濱", "Rust", "高效能開發", "系統工程"],
+          jd: "【工作內容】\n1. 使用 Rust 進行核心服務、高效能模組或底層系統開發與維護。\n2. 注重記憶體安全、執行效能與併發處理，降低系統延遲與資源耗用。\n3. 撰寫單元測試與技術文件，參與 Code Review 與架構優化。\n\n【任職條件】\n1. 具備 Rust 實戰開發經驗，熟悉所有權、生命週期與非同步程式設計。\n2. 具扎實電腦科學、網路或系統程式設計基礎。\n3. 具備良好團隊協作與問題排查能力。"
+        },
+        {
+          id: "IR-724-YOK",
+          title: "Cocos 前端工程師（日本 橫濱 Yokohama）",
+          salary: "人民幣40,000～55,000／月",
+          cat: "技術開發",
+          loc: "海外 · 日本 橫濱 Yokohama",
+          url: "https://t.me/Irishrtw/724",
+          tags: ["橫濱", "Cocos", "遊戲前端", "效能優化"],
+          jd: "【工作內容】\n1. 負責基於 Cocos 引擎的遊戲／互動前端功能開發、介面串接與動畫整合。\n2. 優化渲染效能、記憶體佔用與包體大小，確保多裝置流暢運行。\n3. 與後端、美術及企劃團隊協作完成版本開發與除錯。\n\n【任職條件】\n1. 具 Cocos 前端開發經驗，熟悉 TypeScript / JavaScript 與引擎工作流。\n2. 具備前端效能調校與跨平台相容性問題解決經驗。\n3. 注重互動細節與團隊溝通效率。"
+        },
+        {
+          id: "IR-726-YOK",
+          title: "產品經理（日本 橫濱 Yokohama）",
+          salary: "人民幣 35,000～50,000 元／月",
+          cat: "產品/美術",
+          loc: "海外 · 日本 橫濱 Yokohama",
+          url: "https://t.me/Irishrtw/726",
+          tags: ["橫濱", "產品經理", "需求規劃", "專案推進"],
+          jd: "【工作內容】\n1. 負責產品規劃、需求分析、功能設計與原型／規格文件撰寫。\n2. 協調研發、設計與營運團隊推進開發進度，確保按時高品質交付。\n3. 追蹤上線表現與用戶反饋，規劃後續迭代方向。\n\n【任職條件】\n1. 具產品經理經驗，具備良好的商業理解、邏輯思維與專案推進力。\n2. 善於跨部門溝通與需求釐清，能平衡時程與體驗。\n3. 具日本市場或相關產品經驗者加分。"
+        },
+        {
+          id: "IR-740-YOK",
+          title: "技術客服（日本 橫濱 Yokohama）",
+          salary: "30萬日圓／月",
+          cat: "技術開發",
+          loc: "海外 · 日本 橫濱 Yokohama",
+          url: "https://t.me/Irishrtw/740",
+          tags: ["橫濱", "技術客服", "30萬日圓", "問題排查"],
+          jd: "【工作內容】\n1. 協助處理系統、連線、帳號或操作相關的技術諮詢與異常排查。\n2. 整理問題重現步驟與相關紀錄，與技術團隊協作跟進解決。\n3. 協助撰寫與更新技術支援說明文件。\n\n【任職條件】\n1. 具備基礎資訊／網路概念與邏輯排查能力。\n2. 溝通細心負責，具備日文或相關語言能力者優先。\n3. 能配合團隊工作規範與排班安排。"
+        },
+        {
+          id: "IR-749-OSA",
+          title: "老闆助理（日本 大阪 Osaka）",
+          salary: "USD 3,000–3,500／月",
+          cat: "客服/行政",
+          loc: "海外 · 日本 大阪 Osaka",
+          url: "https://t.me/Irishrtw/749",
+          tags: ["大阪", "老闆助理", "USD", "行政協調"],
+          jd: "【工作內容】\n1. 協助負責人日常行程管理、會議安排、商務協調與文件準備。\n2. 擔任內部團隊與外部窗口間的溝通橋樑，追蹤重要事項進度。\n3. 處理交辦之行政、差旅與專案支援任務。\n\n【任職條件】\n1. 具備高度責任感、保密觀念與多工協調能力。\n2. 書寫與口語表達清晰，能快速理解主管意圖並主動跟進。\n3. 具助理、特助或跨國協調經驗者佳。"
+        },
+        {
+          id: "IR-741-OSA",
+          title: "產品經理（日本 大阪 Osaka）",
+          salary: "薪資面議",
+          cat: "產品/美術",
+          loc: "海外 · 日本 大阪 Osaka",
+          url: "https://t.me/Irishrtw/741",
+          tags: ["大阪", "產品經理", "產品迭代", "跨部門協作"],
+          jd: "【工作內容】\n1. 規劃產品功能與迭代路線，撰寫清楚的需求規格與驗收標準。\n2. 帶領跨職能團隊推進開發與上線，掌控里程碑與風險。\n3. 結合數據與市場反饋持續優化產品體驗與指標。\n\n【任職條件】\n1. 具產品經理實務經驗，邏輯清晰且執行力強。\n2. 擅長溝通協調與問題拆解，能推動多方達成共識。\n3. 熟悉相關產品領域與日本／海外市場運作尤佳。"
+        },
+        {
+          id: "IR-742-OSA",
+          title: "資深 Golang 後端工程師（Web3 方向）（日本 大阪 Osaka）",
+          salary: "薪資面議",
+          cat: "技術開發",
+          loc: "海外 · 日本 大阪 Osaka",
+          url: "https://t.me/Irishrtw/742",
+          tags: ["大阪", "Golang", "Web3", "後端架構"],
+          jd: "【工作內容】\n1. 使用 Go 開發與維護後端核心服務，支援 Web3／錢包或鏈上互動相關業務。\n2. 設計高可用、低延遲且安全的服務架構，處理交易狀態與異常容錯。\n3. 參與系統安全防護、效能調校與技術規範制定。\n\n【任職條件】\n1. 具資深 Golang 後端開發經驗，熟悉併發控制、資料庫與 API 設計。\n2. 了解 Web3 基礎概念、錢包／節點互動或鏈上交易流程者優先。\n3. 具備資安意識與獨立解決複雜技術問題的能力。"
+        },
+        {
+          id: "IR-743-OSA",
+          title: "遊戲數據分析師（日本 大阪 Osaka）",
+          salary: "月薪 30,000–40,000 RMB",
+          cat: "營運/商務",
+          loc: "海外 · 日本 大阪 Osaka",
+          url: "https://t.me/Irishrtw/743",
+          tags: ["大阪", "遊戲數據分析", "留存與付費", "BI報表"],
+          jd: "【工作內容】\n1. 分析遊戲留存、活躍、轉化、付費與活動成效等核心營運數據。\n2. 建立數據看板與專題分析報告，為產品與營運決策提供洞察。\n3. 協助評估新功能與活動上線後的行為變化與影響。\n\n【任職條件】\n1. 具遊戲或網路產品數據分析經驗，熟悉 SQL 與資料分析工具。\n2. 邏輯思維強，能將數據轉化為具體可執行的營運建議。\n3. 細心嚴謹，具備良好的報告撰寫與溝通能力。"
+        },
+        {
+          id: "IR-744-OSA",
+          title: "運營客服專員（日本 大阪 Osaka）",
+          salary: "13,000-15,000 CNY／月",
+          cat: "客服/行政",
+          loc: "海外 · 日本 大阪 Osaka",
+          url: "https://t.me/Irishrtw/744",
+          tags: ["大阪", "運營客服", "CNY", "客戶營運"],
+          jd: "【工作內容】\n1. 結合客戶服務與日常營運支援，處理用戶諮詢、活動引導與問題跟進。\n2. 收集玩家／客戶反饋與常見痛點，回報營運與客服團隊。\n3. 協助執行日常營運活動配合與服務流程落實。\n\n【任職條件】\n1. 具客服或營運支援經驗，服務意識與溝通能力佳。\n2. 處事細心、抗壓性良好，能適應團隊協作節奏。\n3. 具多語系或跨區域溝通能力者加分。"
+        }
+      ]
+    },
+    {
+      n: "🌏海外｜歐洲 Europe",
+      r: "海外",
+      d: "2026-12",
+      o: "歐洲區域營運支援職缺",
+      j: [
+        {
+          id: "IR-694-EUR",
+          title: "營運特助（歐洲 Europe）",
+          salary: "薪資面議",
+          cat: "營運/商務",
+          loc: "海外 · 歐洲 Europe",
+          url: "https://t.me/Irishrtw/694",
+          tags: ["歐洲", "營運特助", "專案推進", "跨區協調"],
+          jd: "【工作內容】\n1. 協助營運主管推進跨部門專案、追蹤關鍵指標與重點工作落實。\n2. 整理營運數據、會議重點與跨團隊協調事項，提升執行效率。\n3. 支援歐洲區域營運事務對接與流程優化。\n\n【任職條件】\n1. 具營運、專案管理或特助相關經驗，邏輯清晰、執行力強。\n2. 具備良好的跨文化溝通與英文／多語能力者優先。\n3. 能在動態環境中快速掌握重點並獨立解決問題。"
+        }
+      ]
+    },
+    {
+      n: "🌏海外｜新加坡 Singapore",
+      r: "海外",
+      d: "2026-12",
+      o: "新加坡區域遊戲數學與機率建模職缺",
+      j: [
+        {
+          id: "IR-658-SGP",
+          title: "遊戲機率工程師（新加坡 Singapore）",
+          salary: "薪資面議",
+          cat: "技術開發",
+          loc: "海外 · 新加坡 Singapore",
+          url: "https://t.me/Irishrtw/658",
+          tags: ["新加坡", "遊戲機率", "數學建模", "模擬驗證"],
+          jd: "【工作內容】\n1. 負責遊戲機率模型設計、期望值（RTP）推導與波動度分析。\n2. 撰寫模擬腳本進行大量局數驗證，確保機率分配符合設計與合規要求。\n3. 與數值策劃及研發工程師協作，驗收線上機率實作正確性。\n\n【任職條件】\n1. 具備扎實機率統計、數學建模或演算法基礎。\n2. 熟悉 Python / C++ / Go 等程式語言進行模擬與數據驗證。\n3. 具遊戲機率或數值相關經驗者優先。"
+        }
+      ]
+    },
+    {
+      n: "🌏海外｜馬來西亞 Malaysia",
+      r: "海外",
+      d: "2026-12",
+      o: "馬來西亞相關團隊招募，包含遠程客服主管與薪酬專員",
+      j: [
+        {
+          id: "IR-721-MYS",
+          title: "客服主管【遠程】（馬來西亞 Malaysia）",
+          salary: "30K RMB＋津貼 9K RMB (試用期)",
+          cat: "客服/行政",
+          loc: "海外 · 馬來西亞（遠程）",
+          url: "https://t.me/Irishrtw/721",
+          tags: ["馬來西亞", "遠程", "客服主管", "RMB+津貼"],
+          jd: "【工作內容】\n1. 帶領客服團隊進行日常排班、服務品質控管、客訴處理與績效輔導。\n2. 制定與優化客服 SOP、應對標準與新人培訓機制。\n3. 監控服務指標並與營運、風控、技術團隊跨部門協作。\n\n【任職條件】\n1. 具客服主管或團隊管理經驗，熟悉線上客服營運流程。\n2. 具備優秀的領導溝通、問題解決與危機應變能力。\n3. 適應遠程團隊管理與跨區域協作。"
+        },
+        {
+          id: "IR-728-MYS",
+          title: "薪酬專員（馬來西亞 Malaysia）",
+          salary: "12K–15K RMB /月",
+          cat: "客服/行政",
+          loc: "海外 · 馬來西亞 Malaysia",
+          url: "https://t.me/Irishrtw/728",
+          tags: ["馬來西亞", "薪酬專員", "薪資核算", "績效結算"],
+          jd: "【工作內容】\n1. 負責員工薪資、津貼、獎金與考勤數據核算，確保發薪準確與準時。\n2. 協助維護薪酬制度、薪資結構表與相關人資報表。\n3. 解答員工薪酬相關查詢，配合主管進行薪酬數據分析與對帳。\n\n【任職條件】\n1. 具薪酬核算、人資行政或薪資專員經驗，對數字高度敏感。\n2. 精通 Excel 函數與資料核對，嚴謹細心、保密意識強。\n3. 熟悉跨區或多元幣別薪資作業者加分。"
+        }
+      ]
+    },
+    {
+      n: "🌏海外｜泰國 Thailand",
+      r: "海外",
+      d: "2026-12",
+      o: "泰國居家辦公運維工程職缺",
+      j: [
+        {
+          id: "IR-752-THA",
+          title: "中級運維工程師【泰國居家辦公】",
+          salary: "薪資面議",
+          cat: "技術開發",
+          loc: "海外 · 泰國居家辦公",
+          url: "https://t.me/Irishrtw/752",
+          tags: ["泰國居家辦公", "運維工程師", "Linux/雲端", "系統穩定"],
+          jd: "【工作內容】\n1. 負責線上系統與伺服器日常運維、監控告警處理與故障排查。\n2. 協助部署更新、備份演練與網路安全設定，維持服務高可用性。\n3. 撰寫運維文件與自動化腳本，降低重複性人工操作。\n\n【任職條件】\n1. 具 2 年以上系統運維經驗，熟悉 Linux 指令、網路與常見服務架構。\n2. 具備良好的故障定位能力與線上突發狀況應對抗壓性。\n3. 可配合泰國居家辦公與團隊協作規範。"
+        }
+      ]
+    },
+    {
+      n: "🌏海外｜菲律賓 Philippines",
+      r: "海外",
+      d: "2026-12",
+      o: "菲律賓區域人資行政與數據分析職缺",
+      j: [
+        {
+          id: "IR-787-PHL",
+          title: "人資助理（菲律賓）",
+          salary: "RMB 10,000-11,000／月",
+          cat: "客服/行政",
+          loc: "海外 · 菲律賓",
+          url: "https://t.me/Irishrtw/787",
+          tags: ["菲律賓", "人資助理", "招募與行政", "RMB"],
+          jd: "【工作內容】\n1. 協助招募面試安排、候選人聯繫、人事檔案整理與入職行政支援。\n2. 協助考勤統計、日常行政庶務與內部溝通協調。\n3. 配合人資主管完成各項交辦事項與報表整理。\n\n【任職條件】\n1. 具備良好溝通能力、細心耐心與服務熱忱。\n2. 熟悉常用辦公室軟體，能穩定處理日常行政與人資事務。\n3. 具人資或行政經驗者優先，歡迎積極學習者應徵。"
+        },
+        {
+          id: "IR-777-PHL",
+          title: "數據分析專員（菲律賓）",
+          salary: "USD 2,000-2,350／月",
+          cat: "營運/商務",
+          loc: "海外 · 菲律賓",
+          url: "https://t.me/Irishrtw/777",
+          tags: ["菲律賓", "數據分析", "USD", "報表洞察"],
+          jd: "【工作內容】\n1. 清洗、整合與分析營運及業務數據，製作定期監控報表與專題分析。\n2. 透過數據追蹤指標波動與趨勢，協助團隊發現問題與成長機會。\n3. 與營運、產品或風控單位溝通，提供數據支持決策。\n\n【任職條件】\n1. 熟悉 SQL、Excel 或資料分析工具，具備良好邏輯與數字敏感度。\n2. 能清楚呈現分析結論與建議，具責任感與細心度。\n3. 具數據分析或相關實務經驗者佳。"
+        }
+      ]
+    },
+    {
+      n: "🌏海外｜亞美尼亞 Armenia",
+      r: "海外",
+      d: "2026-12",
+      o: "亞美尼亞區域營運／客服主管、市場拓展、DevOps 與支付前端職缺",
+      j: [
+        {
+          id: "IR-788-ARM",
+          title: "泰國部門-營運副主管（亞美尼亞 Armenia）",
+          salary: "USD 2,500–4,000／月",
+          cat: "營運/商務",
+          loc: "海外 · 亞美尼亞 Armenia",
+          url: "https://t.me/Irishrtw/788",
+          tags: ["亞美尼亞", "泰國部門", "營運副主管", "USD"],
+          jd: "【工作內容】\n1. 協助營運主管管理泰國市場相關營運團隊、活動執行與日常 KPI 追蹤。\n2. 優化區域營運流程、用戶留存與跨部門協作效率。\n3. 分析泰國市場營運數據與回饋，協助制定階段性營運策略。\n\n【任職條件】\n1. 具營運管理或副主管經驗，熟悉區域營運與數據追蹤邏輯。\n2. 具備良好的團隊帶領、跨部門協調與問題解決能力。\n3. 熟悉泰國市場特性或具跨國團隊經驗者優先。"
+        },
+        {
+          id: "IR-789-ARM",
+          title: "泰國部門-客服副主管（亞美尼亞 Armenia）",
+          salary: "USD 2,500–4,000／月",
+          cat: "客服/行政",
+          loc: "海外 · 亞美尼亞 Armenia",
+          url: "https://t.me/Irishrtw/789",
+          tags: ["亞美尼亞", "泰國部門", "客服副主管", "USD"],
+          jd: "【工作內容】\n1. 協助客服主管管理泰國部門客服團隊排班、服務品質與疑難案件處理。\n2. 參與客服培訓、話術與流程優化，提升客戶滿意度與處理效率。\n3. 彙整服務數據與客訴趨勢，協助跨部門協調改善。\n\n【任職條件】\n1. 具客服管理或副主管經驗，熟悉線上客服團隊運作。\n2. 具備優秀的溝通協調、人員輔導與突發狀況處理能力。\n3. 具備泰國市場或相關語言溝通能力者加分。"
+        },
+        {
+          id: "IR-790-ARM",
+          title: "越南市場營運負責人（亞美尼亞 Armenia）",
+          salary: "USD 4,000–7,000／月",
+          cat: "營運/商務",
+          loc: "海外 · 亞美尼亞 Armenia",
+          url: "https://t.me/Irishrtw/790",
+          tags: ["亞美尼亞", "越南市場", "營運負責人", "USD"],
+          jd: "【工作內容】\n1. 全面負責越南市場營運策略規劃、在地化推廣、渠道合作與業績目標達成。\n2. 帶領與協調營運團隊執行活動、留存與增長計畫，監控核心營收指標。\n3. 洞察越南市場趨勢與競品動態，持續調整營運打法與資源配置。\n\n【任職條件】\n1. 具越南市場或海外市場營運管理經驗，具備從規劃到落地的實戰能力。\n2. 具備高度商業敏銳度、領導力與數據驅動決策能力。\n3. 熟悉越南文化或具備越語／英語溝通能力者優先。"
+        },
+        {
+          id: "IR-733-ARM",
+          title: "客服營運專員（亞美尼亞 Armenia）",
+          salary: "1,500－2,100 USDT /月",
+          cat: "客服/行政",
+          loc: "海外 · 亞美尼亞 Armenia",
+          url: "https://t.me/Irishrtw/733",
+          tags: ["亞美尼亞", "客服營運", "USDT", "流程優化"],
+          jd: "【工作內容】\n1. 負責客服日常營運支援、案件分流追蹤、活動客服配合與服務品質監控。\n2. 整理客服數據與用戶反饋，協助優化常見問題與處理流程。\n3. 與營運、產品、風控等團隊協作處理跨部門工單。\n\n【任職條件】\n1. 具客服或客服營運經驗，熟悉線上服務流程與跨部門溝通。\n2. 細心負責、邏輯清晰，能適應快節奏團隊工作。\n3. 具備良好英文或相關語文能力者加分。"
+        },
+        {
+          id: "IR-777-ARM",
+          title: "營運專員（亞美尼亞 Armenia）",
+          salary: "USD 2,000-2,350／月",
+          cat: "營運/商務",
+          loc: "海外 · 亞美尼亞 Armenia",
+          url: "https://t.me/Irishrtw/777",
+          tags: ["亞美尼亞", "營運專員", "USD", "活動與數據"],
+          jd: "【工作內容】\n1. 協助日常平台營運、活動企劃執行、用戶互動與留存追蹤。\n2. 整理營運數據報表並觀察成效，提出日常優化建議。\n3. 配合團隊完成跨部門溝通與專案支援工作。\n\n【任職條件】\n1. 具網路、平台或數位娛樂營運經驗，對數據與用戶行為有興趣。\n2. 執行力強、溝通順暢，具備良好時間管理與團隊合作精神。\n3. 具英文讀寫或跨文化協作經驗者佳。"
+        },
+        {
+          id: "IR-779-ARM",
+          title: "高級運維工程師（Senior DevOps / SRE）（亞美尼亞 Armenia）",
+          salary: "面議",
+          cat: "技術開發",
+          loc: "海外 · 亞美尼亞 Armenia",
+          url: "https://t.me/Irishrtw/779",
+          tags: ["亞美尼亞", "Senior DevOps", "SRE", "CI/CD與高可用"],
+          jd: "【工作內容】\n1. 主導系統自動化部署（CI/CD）、容器化與雲端基礎設施架構優化。\n2. 建置全方位監控、日誌與告警體系，提升系統穩定性、擴展性與容災能力。\n3. 協助排查高難度線上效能或網路問題，推動運維標準化與自動化。\n\n【任職條件】\n1. 具資深 DevOps / SRE 實戰經驗，熟悉 Linux、容器／編排與自動化工具。\n2. 具備扎實網路、安全與高可用架構設計經驗。\n3. 具備良好的故障排查能力與跨團隊技術溝通能力。"
+        },
+        {
+          id: "IR-780-ARM",
+          title: "資深前端工程師（支付錢包方向）（亞美尼亞 Armenia）",
+          salary: "面議",
+          cat: "技術開發",
+          loc: "海外 · 亞美尼亞 Armenia",
+          url: "https://t.me/Irishrtw/780",
+          tags: ["亞美尼亞", "資深前端", "支付錢包", "互動與安全"],
+          jd: "【工作內容】\n1. 負責支付、充提與錢包相關前端模組架構設計與高品質開發。\n2. 優化交易／支付流程互動體驗、響應式介面與跨裝置相容性。\n3. 與後端、產品及資安團隊協作，確保狀態同步、錯誤提示清晰與交易安全。\n\n【任職條件】\n1. 具資深前端開發經驗，精通現代前端框架、TypeScript 與狀態管理。\n2. 具金融、支付、錢包或高嚴謹度互動介面開發經驗者優先。\n3. 注重細節、程式碼品質與前端效能優化。"
+        }
+      ]
+    },
+    {
+      n: "🌏海外｜英國 United Kingdom",
+      r: "海外",
+      d: "2026-12",
+      o: "英國當地家務與生活照料職缺",
+      j: [
+        {
+          id: "IR-679-GBR",
+          title: "家政阿姨（英國 United Kingdom）",
+          salary: "GBP 2,000–2,300／月",
+          cat: "客服/行政",
+          loc: "海外 · 英國 United Kingdom",
+          url: "https://t.me/Irishrtw/679",
+          tags: ["英國", "家政阿姨", "GBP", "居家打理"],
+          jd: "【工作內容】\n1. 負責日常居家環境清潔、空間整理與衣物洗滌熨燙。\n2. 協助採買食材、準備日常家常餐點與居家用品補給。\n3. 保持居住環境整潔有序，配合家庭作息與生活習慣。\n\n【任職條件】\n1. 具備家政清潔、烹飪或居家照料經驗，做事細心有條理。\n2. 講究衛生、誠信可靠，具備高度保密與尊重隱私觀念。\n3. 具備英國合法居留或工作資格者優先。"
+        }
+      ]
+    }
+  ]
+};
+
+/* 互動職能分類設定 */
+const ROLE_CATEGORIES = [
+  {
+    badge: "TECH & DATA",
+    title: "軟體研發與雲端架構",
+    cat: "技術開發",
+    region: "全部",
+    desc: "涵蓋 Go、Java、前端互動與雲端 SRE 等職缺，重視系統穩定性與實務開發能力。",
+    cta: "查看技術職缺"
+  },
+  {
+    badge: "RISK & PAYMENT",
+    title: "風控策略與支付金流",
+    cat: "風控/財務",
+    region: "全部",
+    desc: "聚焦反詐欺風控管理、金流通道協調與風險監測，守護平台安全與交易順暢。",
+    cta: "查看風控職缺"
+  },
+  {
+    badge: "PRODUCT & ART",
+    title: "產品規劃與視覺設計",
+    cat: "產品/美術",
+    region: "全部",
+    desc: "包含支付產品經理、遊戲數值策劃與 2D 視覺設計，串聯使用者體驗與商業目標。",
+    cta: "查看產品設計職缺"
+  },
+  {
+    badge: "GROWTH & BD",
+    title: "海外拓展與平台營運",
+    cat: "營運/商務",
+    region: "全部",
+    desc: "橫跨東南亞商務開發、效果廣告投放與會員活動營運，推動區域成長與留存。",
+    cta: "查看營運商務職缺"
+  },
+  {
+    badge: "VIP & SUPPORT",
+    title: "多語系客服與人資支援",
+    cat: "客服/行政",
+    region: "全部",
+    desc: "包含日文 VIP 客戶維護、雙語技術支援、客服質檢與海外 HRBP 等跨文化職位。",
+    cta: "查看客服人資職缺"
+  },
+  {
+    badge: "REMOTE FIRST",
+    title: "遠端與彈性工作機會",
+    cat: "全部",
+    region: "遠端",
+    desc: "精選支援遠端協作的技術、數值策劃與多語系服務職缺，兼顧工作彈性與產出。",
+    cta: "查看遠端職缺"
+  }
+];
+
+/* 範例履歷文字 */
+const SAMPLE_TEXT = `周柏翰 Daniel Chou
+聯絡方式：daniel.chou.dev@example.com | Telegram: @daniel_go
+現居城市：台北市（可接受混合辦公或遠端工作）
+
+【職涯摘要】
+具備 4 年後端與分散式系統開發經驗，主力使用 Golang (Go) 與微服務架構，熟悉 Redis 快取設計、Kafka 訊息佇列與 MySQL 效能優化。曾主導核心錢包與支付系統重構，提升系統吞吐量 2.8 倍並降低異常延遲。
+
+【核心技能】
+• 後端與架構：Golang, Java, Microservices, gRPC, RESTful API
+• 資料庫與快取：MySQL, PostgreSQL, Redis, Kafka
+• 維運與工具：Docker, Kubernetes, AWS, Git
+• 業務經驗：高併發交易處理、金流串接、風控規則協作
+
+【工作經歷】
+資深後端工程師｜星辰互動科技（2023.04 – 至今）
+• 主導核心錢包與帳務微服務拆分，支援每日數百萬筆交易，平均回應時間縮短 45%。
+• 建置 Redis 分散式鎖與對帳機制，將重複扣款風險降至零。
+
+後端工程師｜海潮數位服務（2021.03 – 2023.03）
+• 負責第三方支付通道串接與帳務核銷模組開發，提升支付成功率 11%。
+
+【學歷】
+國立中央大學 資訊工程學系`;
+
+/* ==========================================================================
+   狀態管理與 DOM 輔助函式
+   ========================================================================== */
+const state = {
+  region: "全部",
+  category: "全部",
+  query: ""
+};
+
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+const VIEWS = ["home", "jobs", "match", "check", "employers", "about"];
+
+/* ==========================================================================
+   1. 暖陽米紙 / 沙岩書房紙感切換
+   ========================================================================== */
+function initPaperTheme() {
+  const saved = localStorage.getItem("longyu-paper-mode");
+  if (saved === "sandstone") {
+    applyPaperMode("sandstone", false);
+  } else {
+    applyPaperMode("cream", false);
+  }
+
+  $("#paper-toggle").addEventListener("click", () => {
+    const isSandstone = document.documentElement.getAttribute("data-paper") === "sandstone";
+    applyPaperMode(isSandstone ? "cream" : "sandstone", true);
+  });
+}
+
+function applyPaperMode(mode, persist) {
+  if (mode === "sandstone") {
+    document.documentElement.setAttribute("data-paper", "sandstone");
+    $("#paper-label").textContent = "紙感：沙岩書房";
+  } else {
+    document.documentElement.removeAttribute("data-paper");
+    $("#paper-label").textContent = "紙感：暖陽米紙";
+  }
+  if (persist) {
+    localStorage.setItem("longyu-paper-mode", mode);
+  }
+}
+
+/* ==========================================================================
+   2. Hash 路由切換 (#home, #jobs, #match, #check, #employers, #about)
+   ========================================================================== */
+function switchRoute(hash, shouldScroll = true) {
+  const name = (hash || "#home").replace(/^#/, "").toLowerCase();
+  const active = VIEWS.includes(name) ? name : "home";
+
+  VIEWS.forEach(v => {
+    const el = $(`#v-${v}`);
+    if (!el) return;
+    if (v === active) {
+      el.hidden = false;
+      el.classList.remove("enter");
+      void el.offsetWidth;
+      el.classList.add("enter");
+    } else {
+      el.hidden = true;
+    }
+  });
+
+  $$("#nav a").forEach(link => {
+    if (link.getAttribute("href") === `#${active}`) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  if (shouldScroll) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+window.addEventListener("hashchange", () => switchRoute(location.hash, true));
+
+/* ==========================================================================
+   3. 首頁統計與職能分類卡片渲染
+   ========================================================================== */
+function initHomeView() {
+  const coTotal = DB.co.length;
+  const jobTotal = DB.co.reduce((sum, c) => sum + c.j.length, 0);
+
+  $("#st-co").textContent = `${coTotal} 家`;
+  $("#st-jobs").textContent = `${jobTotal} 席`;
+  $("#st-jd").textContent = `${jobTotal} 份`;
+
+  const roleGrid = $("#home-roles");
+  roleGrid.innerHTML = ROLE_CATEGORIES.map(rc => {
+    const count = DB.co.reduce((acc, c) => {
+      return acc + c.j.filter(j => {
+        const regOk = rc.region === "全部" || c.r === rc.region;
+        const catOk = rc.cat === "全部" || j.cat === rc.cat;
+        return regOk && catOk;
+      }).length;
+    }, 0);
+
+    return `
+      <button type="button" class="role-card-btn" data-cat="${rc.cat}" data-reg="${rc.region}">
+        <div>
+          <div class="role-card-top">
+            <span class="role-pill-tag">${rc.badge}</span>
+            <span style="font-size:12.5px;color:var(--muted);font-weight:600;">${count} 個職缺</span>
+          </div>
+          <h3 style="margin-top:12px;">${rc.title}</h3>
+          <p style="margin-top:6px;">${rc.desc}</p>
+        </div>
+        <div class="role-card-foot">
+          <span>${rc.cta}</span>
+          <span style="color:var(--accent-deep);">→</span>
+        </div>
+      </button>
+    `;
+  }).join("");
+
+  roleGrid.addEventListener("click", e => {
+    const card = e.target.closest(".role-card-btn");
+    if (!card) return;
+    state.category = card.dataset.cat;
+    state.region = card.dataset.reg;
+    state.query = "";
+    $("#job-search").value = "";
+    renderFilterChips();
+    renderJobsList(true);
+    location.hash = "#jobs";
+  });
+}
+
+/* ==========================================================================
+   4. 職缺篩選器與手風琴渲染 (#jobs)
+   ========================================================================== */
+const REGION_OPTIONS = ["全部", "台灣", "遠端", "海外"];
+const FUNC_OPTIONS = ["全部", "技術開發", "風控/財務", "產品/美術", "營運/商務", "客服/行政"];
+
+function renderFilterChips() {
+  $("#region-chips").innerHTML =
+    `<span class="chips-label">地區：</span>` +
+    REGION_OPTIONS.map(r =>
+      `<button type="button" class="chip" data-filter="region" data-val="${r}" aria-pressed="${state.region === r}">${r}</button>`
+    ).join("");
+
+  $("#func-chips").innerHTML =
+    `<span class="chips-label">職能：</span>` +
+    FUNC_OPTIONS.map(c =>
+      `<button type="button" class="chip" data-filter="category" data-val="${c}" aria-pressed="${state.category === c}">${c}</button>`
+    ).join("");
+}
+
+function renderJobsList(expandAllMatching = false) {
+  const q = state.query.trim().toLowerCase();
+  let visibleCo = 0;
+  let visibleJobs = 0;
+
+  const listHtml = DB.co.map((co, idx) => {
+    if (state.region !== "全部" && co.r !== state.region) return "";
+
+    const matched = co.j.filter(job => {
+      if (state.category !== "全部" && job.cat !== state.category) return false;
+      if (!q) return true;
+      const corpus = [co.n, co.r, co.o, job.title, job.salary, job.cat, job.loc, ...job.tags, job.jd]
+        .join(" ")
+        .toLowerCase();
+      return corpus.includes(q);
+    });
+
+    if (matched.length === 0) return "";
+    visibleCo++;
+    visibleJobs += matched.length;
+
+    const shouldOpen = expandAllMatching || q.length > 0 || state.region !== "全部" || state.category !== "全部" || idx < 1;
+
+    const rowsHtml = matched.map(job => `
+      <div class="job-row" id="row-${job.id}">
+        <div class="job-head">
+          <div class="job-main">
+            <button type="button" class="job-title-btn" data-jd-toggle="${job.id}">
+              <span>${job.title}</span>
+              <span class="salary-pill">${job.salary}</span>
+            </button>
+            <div class="job-tags">
+              <span class="tag-chip" style="color:var(--ink);font-weight:600;">${job.loc}</span>
+              <span class="tag-chip">${job.cat}</span>
+              ${job.tags.map(t => `<span class="tag-chip">${t}</span>`).join("")}
+            </div>
+          </div>
+          <div class="job-actions">
+            <button type="button" class="action-mini" data-jd-toggle="${job.id}">完整 JD</button>
+            <button type="button" class="action-mini apply" data-apply-job="${job.title}" data-apply-co="${co.n}">應徵此職缺</button>
+          </div>
+        </div>
+        <div class="jd-drawer">
+          <div class="jd-body">${job.jd}</div>
+          <div class="jd-source-bar">
+            <span>職缺編號：${job.id} · 地點：${job.loc}</span>
+            ${job.url ? `<a class="jd-source-link" href="${job.url}" target="_blank" rel="noopener">查看原始招募貼文 ↗</a>` : ""}
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    return `
+      <details class="co-acc" ${shouldOpen ? "open" : ""}>
+        <summary>
+          <div class="co-summary-info">
+            <h3>${co.n} <span class="co-badge">${co.r}</span></h3>
+            <div class="co-summary-meta">${co.o} · ${matched.length} 個職缺 · 更新 ${co.d}</div>
+          </div>
+        </summary>
+        <div>${rowsHtml}</div>
+      </details>
+    `;
+  }).join("");
+
+  $("#jobs-co-count").textContent = visibleCo;
+  $("#jobs-role-count").textContent = visibleJobs;
+
+  if (!listHtml) {
+    $("#jobs-list").innerHTML = `
+      <div class="editorial-card" style="text-align:center;padding:36px 24px;">
+        <h3>目前沒有符合篩選條件的職缺</h3>
+        <p style="margin:10px auto 18px;">可重設篩選條件查看全部職缺，或直接與顧問聯繫協助媒合。</p>
+        <button type="button" class="btn secondary" id="reset-job-filters">重設所有篩選</button>
+      </div>
+    `;
+    $("#reset-job-filters")?.addEventListener("click", () => {
+      state.region = "全部";
+      state.category = "全部";
+      state.query = "";
+      $("#job-search").value = "";
+      renderFilterChips();
+      renderJobsList(false);
+    });
+  } else {
+    $("#jobs-list").innerHTML = listHtml;
+  }
+}
+
+function bindJobsInteractions() {
+  $("#job-search").addEventListener("input", e => {
+    state.query = e.target.value;
+    renderJobsList(false);
+  });
+
+  document.addEventListener("click", e => {
+    const chip = e.target.closest(".chip");
+    if (chip) {
+      state[chip.dataset.filter] = chip.dataset.val;
+      renderFilterChips();
+      renderJobsList(false);
+      return;
+    }
+
+    const jdBtn = e.target.closest("[data-jd-toggle]");
+    if (jdBtn) {
+      const id = jdBtn.dataset.jdToggle;
+      const row = $(`#row-${id}`);
+      if (row) {
+        row.classList.toggle("open");
+        const isOpen = row.classList.contains("open");
+        const labelBtn = row.querySelector(".job-actions .action-mini:not(.apply)");
+        if (labelBtn) labelBtn.textContent = isOpen ? "收合 JD" : "完整 JD";
+      }
+      return;
+    }
+
+    // 一鍵「應徵此職缺」：跳轉至 #about 並預填職缺名稱
+    const applyBtn = e.target.closest("[data-apply-job]");
+    if (applyBtn) {
+      const jobTitle = applyBtn.dataset.applyJob;
+      const coName = applyBtn.dataset.applyCo;
+      $("#cf-role").value = "求職者應徵";
+      $("#cf-msg").value = `您好，我想應徵「${jobTitle}」（所屬團隊：${coName}），希望能與顧問進一步了解與安排洽談！`;
+      location.hash = "#about";
+      setTimeout(() => $("#cf-name")?.focus(), 200);
+    }
+  });
+}
+
+/* ==========================================================================
+   5. 檔案讀取與履歷配對 (#match)
+   ========================================================================== */
+function attachTextFileReader(fileEl, textEl, statusEl) {
+  fileEl.addEventListener("change", () => {
+    const f = fileEl.files?.[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      textEl.value = String(reader.result || "");
+      if (statusEl) {
+        statusEl.textContent = `已載入檔案「${f.name}」（共 ${textEl.value.length} 字元）`;
+      }
+    };
+    reader.readAsText(f, "UTF-8");
+  });
+}
+
+function handleResumeMatch() {
+  const raw = $("#match-input").value.trim();
+  const out = $("#match-results");
+
+  if (raw.length < 15) {
+    out.innerHTML = `<div class="editorial-card"><p style="margin:0;color:var(--accent-deep);">請先輸入或載入至少 15 個字的履歷內容再進行配對。</p></div>`;
+    return;
+  }
+
+  const lower = raw.toLowerCase();
+  const scored = [];
+
+  DB.co.forEach(co => {
+    co.j.forEach(job => {
+      let score = 0;
+      const matchedKeywords = [];
+
+      job.tags.forEach(tag => {
+        const clean = tag.toLowerCase().replace(/[()（）]/g, "");
+        const tokens = clean.split(/[\/\s]+/).filter(t => t.length >= 2);
+        if (tokens.some(tk => lower.includes(tk))) {
+          score += 20;
+          matchedKeywords.push(tag);
+        }
+      });
+
+      const titleTokens = job.title.toLowerCase().match(/[a-z0-9+#]{2,}|[\u4e00-\u9fa5]{2,4}/g) || [];
+      let titleMatchCount = 0;
+      titleTokens.forEach(tk => {
+        if (["工程師", "主管", "專員", "經理", "遠端", "資深", "senior", "lead"].includes(tk)) return;
+        if (lower.includes(tk)) titleMatchCount++;
+      });
+      score += Math.min(titleMatchCount * 10, 25);
+
+      if (co.r === "遠端" && (lower.includes("遠端") || lower.includes("remote"))) score += 10;
+      if (co.r === "台灣" && (lower.includes("台北") || lower.includes("台中") || lower.includes("台灣"))) score += 8;
+      if (co.r === "海外" && (lower.includes("海外") || lower.includes("馬來西亞") || lower.includes("泰國") || lower.includes("菲律賓"))) score += 10;
+
+      if (matchedKeywords.length > 0 || titleMatchCount > 0) {
+        const pct = Math.min(97, Math.max(30, score));
+        scored.push({ co, job, pct, matchedKeywords });
+      }
+    });
+  });
+
+  scored.sort((a, b) => b.pct - a.pct);
+  const top10 = scored.slice(0, 10);
+
+  if (!top10.length) {
+    out.innerHTML = `
+      <div class="editorial-card">
+        <h3>尚未找到明顯匹配的關鍵字</h3>
+        <p style="margin:8px 0 0;">建議在履歷中補充您熟悉的技術工具、語言能力（如日文、英文）或業務領域（如風控、支付、營運、客服），再重新分析。</p>
+      </div>
+    `;
+    return;
+  }
+
+  out.innerHTML = `
+    <div class="sec-title-row">
+      <h2>配對推薦結果（前 ${top10.length} 名）</h2>
+      <span class="sec-sub">依技能與職稱關鍵字契合度排序</span>
+    </div>
+    ${top10.map((item, idx) => `
+      <div class="match-card">
+        <div class="job-head">
+          <div class="job-main">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="match-score-pill">#${idx + 1} · 契合度 ${item.pct}%</span>
+              <strong style="font-size:16.5px;">${item.job.title}</strong>
+            </div>
+            <div style="margin-top:6px;font-size:13.5px;color:var(--muted);">
+              ${item.co.n} · ${item.job.loc} · <span style="color:var(--accent-deep);font-weight:600;">${item.job.salary}</span>
+            </div>
+          </div>
+          <div class="job-actions">
+            <button type="button" class="action-mini" data-open-job="${item.job.id}">查看職缺</button>
+            <button type="button" class="action-mini apply" data-apply-job="${item.job.title}" data-apply-co="${item.co.n}">應徵此職缺</button>
+          </div>
+        </div>
+        <div class="meter-track"><div class="meter-fill" style="width:${item.pct}%"></div></div>
+        <div style="font-size:13px;color:var(--muted);">
+          命中關鍵字：${item.matchedKeywords.length
+            ? item.matchedKeywords.map(k => `<span class="tag-chip" style="color:var(--sage);border-color:rgba(42,123,118,0.35);background:var(--sage-soft);">${k}</span>`).join(" ")
+            : `<span class="tag-chip">職稱與經驗方向相符</span>`}
+        </div>
+      </div>
+    `).join("")}
+  `;
+
+  $$("[data-open-job]", out).forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.openJob;
+      state.region = "全部";
+      state.category = "全部";
+      state.query = "";
+      $("#job-search").value = "";
+      renderFilterChips();
+      renderJobsList(true);
+      location.hash = "#jobs";
+      setTimeout(() => {
+        const row = $(`#row-${targetId}`);
+        if (row) {
+          row.classList.add("open");
+          row.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 150);
+    });
+  });
+}
+
+/* ==========================================================================
+   6. 履歷結構與關鍵字落差檢核 (#check)
+   ========================================================================== */
+function handleResumeCheck() {
+  const raw = $("#check-input").value.trim();
+  const role = $("#check-role").value.trim();
+  const out = $("#check-results");
+
+  if (raw.length < 15) {
+    out.innerHTML = `<div class="editorial-card"><p style="margin:0;color:var(--accent-deep);">請先貼上或上傳至少 15 個字的履歷內容再進行健檢。</p></div>`;
+    return;
+  }
+
+  const charCount = raw.length;
+  const hasContact = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|09\d{2}|telegram|line|linkedin|@/i.test(raw);
+  const quantMatches = raw.match(/\d+(\.\d+)?\s*(%|倍|萬|億|ms|秒|人|家|個|k|m)/gi) || [];
+  const skillMatches = raw.match(/(go|golang|java|python|vue|react|typescript|sql|redis|kafka|aws|docker|k8s|風控|支付|usdt|aml|bd|投放|日文|n1|英文|客服|hrbp|數值|策劃|美術)/gi) || [];
+  const uniqSkills = [...new Set(skillMatches.map(s => s.toUpperCase()))];
+
+  const items = [
+    {
+      pass: charCount >= 220 && charCount <= 2800,
+      title: `履歷篇幅與資訊量（目前約 ${charCount} 字）`,
+      detail: charCount < 220
+        ? "內容較簡略，建議補充關鍵專案背景、職責範圍與具體貢獻，方便顧問與企業評估。"
+        : charCount > 2800
+          ? "內容較長，建議聚焦近 3–5 年的核心經歷，以條列方式呈現重點成果。"
+          : "篇幅與資訊量適中，能讓招募方在短時間內掌握重點。"
+    },
+    {
+      pass: quantMatches.length >= 2,
+      title: `量化成果指標（偵測到 ${quantMatches.length} 處數字指標）`,
+      detail: quantMatches.length >= 2
+        ? `已包含具體量化數據（例如：${quantMatches.slice(0, 4).join("、")}），有助於提升說服力。`
+        : "量化指標較少，建議補充效能提升比例、延遲改善、團隊規模或業務成長等具體數據。"
+    },
+    {
+      pass: uniqSkills.length >= 3,
+      title: `核心技能與領域關鍵字（命中 ${uniqSkills.length} 項）`,
+      detail: uniqSkills.length >= 3
+        ? `偵測到關鍵字：${uniqSkills.slice(0, 10).join("、")}，有利於職缺檢索與初步篩選。`
+        : "專業關鍵字較少，建議在履歷中清楚列出熟悉的工具、語言程度或產業領域。"
+    },
+    {
+      pass: hasContact,
+      title: "聯絡方式完整性",
+      detail: hasContact
+        ? "已包含 Email 或即時通訊聯絡資訊，方便顧問與您聯繫面試事宜。"
+        : "未偵測到明顯的 Email 或即時通訊帳號，建議補上方便聯繫的管道。"
+    }
+  ];
+
+  let roleGapHtml = "";
+  if (role) {
+    const rLow = role.toLowerCase();
+    let focusPoints = [];
+    if (rLow.includes("go") || rLow.includes("java") || rLow.includes("後端") || rLow.includes("工程師")) {
+      focusPoints = ["高併發與系統穩定性案例", "資料庫／快取效能優化經驗", "微服務或分散式架構實作", "線上故障排查與改善成果"];
+    } else if (rLow.includes("風控") || rLow.includes("支付") || rLow.includes("金流")) {
+      focusPoints = ["異常交易與套利行為辨識經驗", "反洗錢 (AML) 與合規審核觀念", "支付通道穩定度與對帳流程", "風控策略優化與數據分析能力"];
+    } else if (rLow.includes("日文") || rLow.includes("客服") || rLow.includes("vip")) {
+      focusPoints = ["外語檢定或實戰溝通程度", "高價值客戶維繫與留存經驗", "客訴處理與跨部門協調能力", "遠端或輪班協作適應度"];
+    } else {
+      focusPoints = ["與目標職位直接相關的專案實績", "可量化的業務或營運成果", "跨團隊協作與問題解決經驗"];
+    }
+
+    roleGapHtml = `
+      <div class="advice-callout">
+        <strong>針對目標職位「${role}」的關鍵字落差檢核：</strong>
+        • 建議在履歷開頭摘要中明確點出您對應「${role}」的核心亮點。
+        • 檢視履歷中是否已具體呈現以下要點：
+          1. ${focusPoints[0]}
+          2. ${focusPoints[1]}
+          3. ${focusPoints[2]}
+          4. ${focusPoints[3]}
+      </div>
+    `;
+  }
+
+  out.innerHTML = `
+    <div class="sec-title-row">
+      <h2>健檢清單報告</h2>
+      <span class="sec-sub">本地端即時分析完成</span>
+    </div>
+    <div class="checklist-grid">
+      ${items.map(it => `
+        <div class="check-item">
+          <div class="check-icon ${it.pass ? "pass" : "warn"}">${it.pass ? "✓" : "!"}</div>
+          <div>
+            <strong style="display:block;font-size:15.5px;margin-bottom:3px;">${it.title}</strong>
+            <span style="font-size:14px;color:var(--muted);">${it.detail}</span>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+    ${roleGapHtml}
+  `;
+}
+
+/* ==========================================================================
+   7. 聯絡表單與 mailto 產生 (#about)
+   ========================================================================== */
+function bindContactForm() {
+  $("#contact-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const role = $("#cf-role").value;
+    const name = $("#cf-name").value.trim();
+    const contact = $("#cf-contact").value.trim();
+    const msg = $("#cf-msg").value.trim();
+
+    const subject = encodeURIComponent(`[Iris Jobs ${role}] ${name}`);
+    const body = encodeURIComponent(
+      `身份類別：${role}\n姓名／稱呼：${name}\n聯絡方式：${contact}\n\n應徵職缺或需求內容：\n${msg}\n\n— 送自 Iris Jobs（Iris - 資深獵頭顧問）網站`
+    );
+
+    $("#cf-confirm").style.display = "block";
+    window.location.href = `mailto:longyu.iris.chang@gmail.com?subject=${subject}&body=${body}`;
+  });
+}
+
+/* ==========================================================================
+   8. 初始化執行
+   ========================================================================== */
+window.addEventListener("DOMContentLoaded", () => {
+  initPaperTheme();
+  initHomeView();
+  renderFilterChips();
+  renderJobsList(false);
+  bindJobsInteractions();
+  bindContactForm();
+
+  attachTextFileReader($("#match-file"), $("#match-input"), $("#match-status"));
+  attachTextFileReader($("#check-file"), $("#check-input"), null);
+
+  $("#match-sample").addEventListener("click", () => {
+    $("#match-input").value = SAMPLE_TEXT;
+    $("#match-status").textContent = "已載入範例履歷，點擊「開始配對分析」即可查看結果";
+  });
+  $("#match-run").addEventListener("click", handleResumeMatch);
+  $("#match-clear").addEventListener("click", () => {
+    $("#match-input").value = "";
+    $("#match-results").innerHTML = "";
+    $("#match-status").textContent = "支援直接貼上文字或選取 .txt / .md 檔案";
+  });
+
+  $("#check-sample").addEventListener("click", () => {
+    $("#check-input").value = SAMPLE_TEXT;
+    $("#check-role").value = "資深 Go 後端工程師";
+  });
+  $("#check-run").addEventListener("click", handleResumeCheck);
+  $("#check-clear").addEventListener("click", () => {
+    $("#check-input").value = "";
+    $("#check-role").value = "";
+    $("#check-results").innerHTML = "";
+  });
+
+  switchRoute(location.hash || "#home", false);
+});
+</script>
+</body>
+</html>
